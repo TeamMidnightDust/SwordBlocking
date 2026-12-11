@@ -31,5 +31,13 @@
 			},
 			"update_checker": true
 		}
-	}
+	},
+	"entrypoints": {
+		"client": [
+			"eu.midnightdust.swordblocking.SwordBlockingClient"
+		]
+	},
+	"mixins": [
+		"swordblocking.mixins.json"
+	]
 }

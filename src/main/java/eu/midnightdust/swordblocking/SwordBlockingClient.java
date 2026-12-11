@@ -6,23 +6,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ShieldItem;
 
-//? fabric {
-import dev.kikugie.fletching_table.annotation.fabric.Entrypoint;
 import net.fabricmc.api.ClientModInitializer;
-//?} else {
-/*import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.common.Mod;
-*///?}
 
-//? fabric
-@Entrypoint
-//? neoforge
-/*@Mod(value = SwordBlockingClient.MOD_ID, dist = Dist.CLIENT)*/
 public final class SwordBlockingClient
-        //? fabric
         implements ClientModInitializer
 {
-    public static final String MOD_ID = "@MODID@";
+    public static final String MOD_ID = "swordblocking";
 
     // TODO/NOTE: I know this can be condensed more but i'm tired so will recheck later
     public static boolean canEntityBlock(ItemStack mainHandStack, ItemStack offHandStack) {
@@ -53,14 +42,8 @@ public final class SwordBlockingClient
         SwordBlockingConfig.init(MOD_ID, SwordBlockingConfig.class);
     }
 
-    //? neoforge {
-    /*public SwordBlockingClient() {
-        initialize();
-    }
-    *///?} else {
     @Override
     public void onInitializeClient() {
         initialize();
     }
-    //?}
 }

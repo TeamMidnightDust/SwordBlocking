@@ -1,14 +1,15 @@
 {
 	"required": true,
 	"package": "eu.midnightdust.swordblocking.mixins",
-	"compatibilityLevel": "JAVA_17",
+	"compatibilityLevel": "JAVA_25",
 	"client": [
 		"MixinGui",
 		"MixinArmedEntityRenderState",
 		"MixinHumanoidModel",
 		"MixinItemInHandLayer",
-		"MixinItemInHandRenderer",
-		"MixinPlayerRenderer"
+		"MixinPlayerRenderer",
+		"MixinFirstPersonHandsAndItemsRenderer",
+		"MixinFirstPersonHandsAndItems"
 	],
 	"injectors": {
 		"defaultRequire": 1
