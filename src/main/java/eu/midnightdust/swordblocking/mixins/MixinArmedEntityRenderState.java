@@ -21,7 +21,7 @@ public abstract class MixinArmedEntityRenderState implements ArmedItemStackData 
     private ItemStack swordblocking$mainHandStack = ItemStack.EMPTY;
 
     @Inject(method = "extractArmedEntityRenderState", at = @At("TAIL"))
-    private static void swordBlocking$storeRequiredData(LivingEntity livingEntity, ArmedEntityRenderState armedEntityRenderState, ItemModelResolver itemModelResolver, CallbackInfo ci) {
+    private static void swordBlocking$storeRequiredData(LivingEntity livingEntity, ArmedEntityRenderState armedEntityRenderState, ItemModelResolver itemModelResolver, float partialTicks, CallbackInfo ci) {
         ArmedItemStackData armedItemStackData = (ArmedItemStackData) armedEntityRenderState;
         armedItemStackData.swordblocking$setOffHandItem(livingEntity.getOffhandItem());
         armedItemStackData.swordblocking$setMainHandItem(livingEntity.getMainHandItem());

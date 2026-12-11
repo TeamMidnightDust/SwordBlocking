@@ -18,21 +18,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(HumanoidModel.class)
 public abstract class MixinHumanoidModel {
     @Shadow
-    protected abstract void poseLeftArm(HumanoidRenderState renderState, HumanoidModel.ArmPose pose);
+    protected abstract void poseLeftArm(HumanoidRenderState renderState);
 
     @Shadow
-    protected abstract void poseRightArm(HumanoidRenderState renderState, HumanoidModel.ArmPose pose);
+    protected abstract void poseRightArm(HumanoidRenderState renderState);
 
-    @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/HumanoidModel;setupAttackAnimation(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;F)V", shift = At.Shift.BEFORE))
+    @Inject(method = "setupAnim(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/HumanoidModel;setupAttackAnimation(Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V", shift = At.Shift.BEFORE))
     private void swordBlocking$setBlockingAngles(HumanoidRenderState renderState, CallbackInfo ci) {
         final ArmedItemStackData armedItemStackData = (ArmedItemStackData) renderState;
         final ItemStack offHandStack = armedItemStackData.swordblocking$getOffHandItem();
         final ItemStack mainHandStack = armedItemStackData.swordblocking$getMainHandItem();
         if (renderState.isUsingItem && SwordBlockingClient.canEntityBlock(mainHandStack, offHandStack)) {
             if (offHandStack.getItem() instanceof ShieldItem) {
-                this.poseRightArm(renderState, HumanoidModel.ArmPose.BLOCK);
+                renderState.rightArmPose = HumanoidModel.ArmPose.BLOCK;
+                this.poseRightArm(renderState);
             } else {
-                this.poseLeftArm(renderState, HumanoidModel.ArmPose.BLOCK);
+                renderState.leftArmPose = HumanoidModel.ArmPose.BLOCK;
+                this.poseLeftArm(renderState);
             }
         }
     }

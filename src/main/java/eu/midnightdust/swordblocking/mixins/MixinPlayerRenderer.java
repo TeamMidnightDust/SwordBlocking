@@ -11,44 +11,24 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-//? >=1.21.10 {
 import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.world.entity.Avatar;
-//? } else {
-/*import net.minecraft.client.renderer.entity.player.PlayerRenderer;
-import net.minecraft.world.entity.player.Player;
-*///? }
 
-//? fabric {
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvType;
-//?}
 
 @Mixin(
-    //? >=1.21.10 {
     AvatarRenderer.class
-    //? } else {
-    /*PlayerRenderer.class
-     *///? }
 )
 public abstract class MixinPlayerRenderer {
-    //? fabric
     @Environment(EnvType.CLIENT)
     @Inject(
-            //? >=1.21.10 {
             method = "getArmPose(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/client/model/HumanoidModel$ArmPose;",
-            //? } else {
-            /*method = "getArmPose(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/InteractionHand;)Lnet/minecraft/client/model/HumanoidModel$ArmPose;",
-            *///? }
             at = @At(value = "RETURN"),
             cancellable = true
     )
     private static void swordBlocking$getArmPose(
-            //? >=1.21.10 {
             Avatar player,
-            //? } else {
-            /*Player player,
-             *///? }
             ItemStack stack,
             InteractionHand hand,
             CallbackInfoReturnable<HumanoidModel.ArmPose> cir
